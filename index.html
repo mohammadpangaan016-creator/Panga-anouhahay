@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Uhmmm Confession</title>
+  <style>
+    body {
+      background: #ffe6e6;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      overflow: hidden;
+      position: relative;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      background: #ff5c8a;
+      color: white;
+      cursor: pointer;
+    }
+    #result {
+      margin: 30px auto;
+      max-width: 700px;
+      background: rgba(255,255,255,0.8);
+      padding: 20px;
+      border-radius: 15px;
+      text-align: left;
+      min-height: 300px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #errorMsg {
+      color: #ff2e63;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: float 6s linear infinite;
+    }
+    .heart:before,
+    .heart:after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart:before { top: -10px; left: 0; }
+    .heart:after { left: 10px; top: 0; }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-45deg); opacity:1; }
+      100% { transform: translateY(-800px) rotate(-45deg); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>😳 What is your first name?</h2>
+  <input id="nameInput" placeholder="Type your name">
+  <button onclick="checkName()">Submit</button>
+  <div id="errorMsg"></div>
+
+  <div id="result"></div>
+
+  <script>
+    const messageLines = [
+      "Uhmmm… hey ",
+      "This secret has lived quietly in my chest for a long time,",
+      "Since we were just kids who only knew how to dream.",
+      "Back in fifth grade,",
+      "I didn’t even know what to call what I was feeling—",
+      "But every time you smiled,",
+      "Something inside me suddenly beat a little faster.",
+      "I kept it to myself back then,",
+      "Because I thought you were leaving Catbalogan after elementary school,",
+      "And I believed that some feelings",
+      "Were meant to stay unspoken",
+      "When time was already preparing its goodbyes.",
+      "The years passed,",
+      "Time moved on, the world changed, and so did our paths.",
+      "But the feeling that was once born",
+      "Never truly faded away.",
+      "I chose to hide it,",
+      "To bury it in silence,",
+      "Because I was afraid of ruining something—",
+      "Even if, in truth, there was nothing yet to ruin.",
+      "Every day, I trained myself",
+      "To stay quiet,",
+      "To pretend it was nothing.",
+      "But with every memory,",
+      "With every unexpected thought of you,",
+      "The feeling I tried so hard to hide only grew deeper.",
+      "And now,",
+      "My heart can no longer keep this secret.",
+      "It can no longer pretend.",
+      "It is tired of being silent,",
+      "Tired of waiting for the “right time”",
+      "That may never actually come.",
+      "So here I am,",
+      "Not to ask for anything,",
+      "Not to force anything,",
+      "But simply to be honest.",
+      "I have a deep admiration for you,",
+      "And I have liked you for a very long time—",
+      "Since fifth grade.",
+      "Only now have I found the courage",
+      "To admit what my heart has been quietly screaming all along.",
+      "Whether you accept it or not,",
+      "It is enough for me that you know the truth.",
+      "Because at least once in my life,",
+      "I chose honesty over silence.",
+      "And please don’t feel any pressure—",
+      "You don’t have to feel the same way, don’t worry.",
+      "Take care. ♥"
+    ];
+
+    function checkName() {
+      const nameInput = document.getElementById("nameInput");
+      const name = nameInput.value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      if(name.toLowerCase() !== "apple") {
+        errorMsg.textContent = "That's not your name hehe 😅";
+        nameInput.value = "";
+        return;
+      }
+
+      // Name correct
+      errorMsg.textContent = "";
+      document.getElementById("result").innerHTML = "";
+      createHearts(30);
+      typeMessage();
+    }
+
+    function typeMessage() {
+      let i = 0;
+      const result = document.getElementById("result");
+
+      function typeLine() {
+        if(i >= messageLines.length) return;
+
+        let line = messageLines[i];
+        if(i === 0) line += "Apple 😳"; // always Apple
+
+        const p = document.createElement("p");
+        result.appendChild(p);
+
+        let j = 0;
+        function typeChar() {
+          if(j < line.length) {
+            p.textContent += line[j++];
+            setTimeout(typeChar, 45);
+          } else {
+            i++;
+            const pause = messageLines[i] === "Take care. ♥" ? 2000 : 350;
+            setTimeout(typeLine, pause);
+          }
+        }
+        typeChar();
+      }
+
+      typeLine();
+    }
+
+    function createHearts(number) {
+      for (let i = 0; i < number; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        heart.style.width = (10 + Math.random() * 20) + "px";
+        heart.style.height = heart.style.width;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
